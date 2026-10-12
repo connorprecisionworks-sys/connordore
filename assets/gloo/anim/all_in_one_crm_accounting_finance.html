@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;background:transparent;overflow:hidden;font-family:Inter,sans-serif;color:#151515}
+.mono{font-family:'IBM Plex Mono',monospace}
+#board{position:absolute;left:20px;top:150px;width:1240px;height:470px;border-radius:24px;background-color:rgba(244,243,239,.94);background-image:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.2px);background-size:18px 18px;box-shadow:0 30px 80px rgba(20,30,40,.25);opacity:0}
+.flab{position:absolute;font-size:11px;color:#8a877f;letter-spacing:.3px;white-space:nowrap;opacity:0}
+.flab.on{color:#0d99ff}
+.d{position:absolute;left:0;top:0;width:800px;height:500px;background:#fbfaf8;border-radius:22px;border:1px solid #e4e1dc;box-shadow:0 30px 70px rgba(20,30,40,.28),0 6px 18px rgba(20,30,40,.14);transform-origin:50% 50%;overflow:hidden}
+.bar{height:40px;border-bottom:1px solid #e9e6e1;position:relative}
+.bar .dots{position:absolute;left:18px;top:15px}.bar .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d6d3ce;margin-right:6px}
+.url{position:absolute;left:250px;width:300px;height:22px;top:9px;background:#f0eeea;border-radius:6px;font-size:10.5px;color:#7a7a7a;text-align:center;line-height:22px}
+.side{position:absolute;left:0;top:40px;bottom:0;width:170px;border-right:1px solid #e9e6e1;padding:16px 10px}
+.org{display:flex;gap:8px;align-items:center;margin-bottom:20px;font-size:13px;font-weight:500;padding-left:4px}
+.av{width:24px;height:24px;border-radius:7px;background:#ebe8e3;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.sh{font-size:9.5px;color:#9a978f;letter-spacing:1.4px;margin:12px 0 6px 6px}
+.it{font-size:12.5px;color:#3a3a3a;padding:6px 8px;border-radius:7px;display:flex;justify-content:space-between}.it.on{background:#eeece7;color:#111}.it span{color:#8a877f;font-size:10.5px}
+.main{position:absolute;left:170px;top:40px;right:0;bottom:0;padding:16px 20px}
+.hd{display:flex;align-items:center;gap:9px;margin-bottom:14px;height:28px}.hd h1{font-size:17px;font-weight:500}
+.tag{font-size:9.5px;border:1px solid #d3d0ca;border-radius:5px;padding:3px 6px;color:#666;letter-spacing:1px}
+.btn{font-size:11.5px;border-radius:16px;padding:6px 12px;border:1px solid #d3d0ca;margin-left:auto}.btn.k{background:#111;color:#fff;border-color:#111;margin-left:6px}
+/* crm */
+.cols{display:flex;gap:10px;height:380px;position:relative}
+.col{flex:1;background:#f3f1ed;border-radius:14px;padding:10px}
+.col .ct{font-size:10px;color:#8a877f;letter-spacing:1.2px;margin-bottom:8px;display:flex;justify-content:space-between}
+.kc{background:#fff;border:1px solid #e7e4df;border-radius:11px;padding:9px 10px;margin-bottom:8px;font-size:12px;height:58px}
+.kc b{display:block;font-weight:500;margin-bottom:4px}.kc small{color:#8a877f;font-size:11px}
+#mv{position:absolute;width:0;height:58px}
+/* accounting */
+.kp{display:flex;gap:10px;margin-bottom:12px}.kpi{flex:1;background:#f3f1ed;border-radius:12px;padding:10px 12px;height:66px}
+.kpi .l{font-size:9.5px;color:#8a877f;letter-spacing:1.2px}.kpi .v{font-size:20px;margin-top:6px}
+.tb{border:1px solid #e7e4df;border-radius:12px;overflow:hidden;background:#fff}
+.tr{display:grid;grid-template-columns:70px 130px 1fr 80px 80px;font-size:11.5px;height:38px;align-items:center;padding:0 12px;border-top:1px solid #eeebe6;position:relative}
+.tr.th{font-size:9.5px;color:#8a877f;letter-spacing:1.1px;border-top:0;background:#fbfaf8;height:32px}
+.tr .n{text-align:right}.tr .m{color:#666}
+.cell{position:relative}
+/* finance */
+#fch{background:#f3f1ed;border-radius:14px;padding:12px 14px;position:relative;height:200px}
+.bars{position:absolute;left:14px;right:14px;bottom:28px;top:34px;display:flex;gap:16px;align-items:flex-end}
+.bars i{flex:1;background:#2a2a2a;border-radius:7px 7px 3px 3px;display:block}.bars i.o{background:#c2742a}
+.blab{position:absolute;left:14px;right:14px;bottom:8px;display:flex;gap:16px;font-size:10px;color:#8a877f}.blab span{flex:1;text-align:center}
+.rows2{margin-top:12px}.pg{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;font-size:12px;height:30px}
+.pg .tk{height:6px;background:#ebe8e3;border-radius:4px;position:relative}.pg .tk i{position:absolute;left:0;top:0;bottom:0;background:#2a2a2a;border-radius:4px}
+.sel{position:absolute;border:2.5px solid #0d99ff;border-radius:6px;pointer-events:none;opacity:0;z-index:5}
+.sel i{position:absolute;width:11px;height:11px;background:#fff;border:2.5px solid #0d99ff;border-radius:2px}
+.sel .a{left:-7px;top:-7px}.sel .b{right:-7px;top:-7px}.sel .c{left:-7px;bottom:-7px}.sel .dd{right:-7px;bottom:-7px}
+.dim{position:absolute;right:-2px;bottom:-30px;background:#0d99ff;color:#fff;font-size:11px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+/* tabs on unified */
+.tabs{position:absolute;left:170px;top:40px;right:0;height:44px;display:flex;gap:8px;align-items:center;padding:0 20px;border-bottom:1px solid #e9e6e1;background:#fbfaf8;z-index:3}
+.tab{font-size:12.5px;padding:6px 14px;border-radius:16px;color:#555;position:relative;z-index:2}.tab.on{color:#111}
+.tth{position:absolute;top:7px;height:30px;border-radius:16px;background:#eeece7;z-index:1}
+#d0 .main{top:84px}
+.vw{position:absolute;inset:0;padding:16px 20px}
+.cur{position:absolute;left:0;top:0;width:26px;height:26px;z-index:30;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.cur .lab{position:absolute;left:24px;top:23px;background:#0b0b0b;color:#fff;font:500 12.5px Inter;padding:4px 11px;border-radius:12px;white-space:nowrap;border:1px solid rgba(255,255,255,.18)}
+.rip{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(17,17,17,.55);z-index:29;opacity:0}
+.caret{display:inline-block;width:1.5px;height:13px;background:#0d99ff;vertical-align:-2px;margin-left:1px}
+</style></head><body>
+<div id="board"></div>
+<div id="cards"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),E=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},EO=x=>1-Math.pow(1-cl(x),3);
+const EB=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,u)=>a+(b-a)*u;
+function chrome(url,side,inner,id,tabs){return `<div class="d" id="${id}"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="url mono">${url}</div></div>
+<div class="side"><div class="org"><div class="av">H</div>HopeBridge</div>${side}</div>${tabs||''}<div class="main">${inner}</div></div>`}
+const S={crm:`<div class="sh mono">CRM</div><div class="it on">Donors<span>412</span></div><div class="it">Pipeline</div><div class="it">Outreach</div><div class="it">Reports</div>`,
+acc:`<div class="sh mono">ACCOUNTING</div><div class="it on">Ledger</div><div class="it">Invoices<span>18</span></div><div class="it">Payables</div><div class="it">Reconcile</div>`,
+fin:`<div class="sh mono">FINANCE</div><div class="it">Overview</div><div class="it on">Budget</div><div class="it">Restricted funds<span>6</span></div><div class="it">Reports</div>`,
+all:`<div class="sh mono">CRM</div><div class="it">Donors<span>412</span></div><div class="it">Pipeline</div><div class="sh mono">ACCOUNTING</div><div class="it">Ledger</div><div class="it">Invoices<span>18</span></div><div class="sh mono">FINANCE</div><div class="it">Budget</div><div class="it">Restricted funds<span>6</span></div>`};
+const K=[['PROSPECT',[['Northside Rotary','$2,500'],['Okafor Foundation','$15,000']]],['CULTIVATING',[['Harbor Credit Union','$10,000'],['Ruth &amp; Ken Abara','$5,000']]],['PLEDGED',[['Delgado Family Fund','$25,000']]],['RECEIVED',[['L. Nakamura','$1,200'],['Spring appeal','$8,400']]]];
+function crm(fin){return `<div class="hd"><h1>Donor pipeline</h1><span class="tag mono">FALL APPEAL</span><span class="btn">Segments</span><span class="btn k">Add donor</span></div><div class="cols">${K.map((c,i)=>`<div class="col"><div class="ct mono">${c[0]}<span>${c[1].length+(fin&&i==2?1:0)-(fin&&i==1?1:0)}</span></div>${c[1].filter(x=>!(fin&&x[0]=='Harbor Credit Union')).map(x=>`<div class="kc${x[0]=='Harbor Credit Union'?' hb':''}"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}${fin&&i==2?`<div class="kc"><b>Harbor Credit Union</b><small>$10,000</small></div>`:''}</div>`).join('')}</div>`}
+const L=[['Oct 1','Program · Food','Pantry restock','$3,120',''],['Oct 2','Grants receivable','Delgado Family Fund','','$25,000'],['Oct 3','Payroll','Case managers','$18,400',''],['Oct 4','Program · Housing','Rent assistance','$4,000',''],['Oct 6','Donations','Spring appeal','','$8,400'],['Oct 7','Utilities','Office','$640','']];
+function acc(fin){return `<div class="hd"><h1>General ledger</h1><span class="tag mono">OCT 2026</span><span class="btn">Export</span><span class="btn k">New entry</span></div>
+<div class="kp"><div class="kpi"><div class="l mono">CASH ON HAND</div><div class="v">$212,480</div></div><div class="kpi"><div class="l mono">PAYABLES</div><div class="v">$14,260</div></div><div class="kpi"><div class="l mono">UNRECONCILED</div><div class="v">${fin?'0':'1'}</div></div></div>
+<div class="tb"><div class="tr th mono"><div>DATE</div><div>ACCOUNT</div><div>MEMO</div><div class="n">DEBIT</div><div class="n">CREDIT</div></div>${L.map((r,i)=>`<div class="tr"><div class="m">${r[0]}</div><div>${r[1]}</div><div class="m">${r[2]}</div><div class="n cell" ${i==3?'id="'+(fin?'x':'')+'ec"':''}>${i==3&&fin?'$4,250':r[3]}</div><div class="n">${r[4]}</div></div>`).join('')}</div>`}
+const BH=[.62,.78,.55,.5,.7];
+function fin(f){return `<div class="hd"><h1>Budget vs actual</h1><span class="tag mono">FY 2026 · Q3</span><span class="btn">Filter</span><span class="btn k">New</span></div>
+<div id="${f?'x':''}fch" class="fch" style="background:#f3f1ed;border-radius:14px;position:relative;height:${f?250:200}px"><div class="mono" style="position:absolute;left:14px;top:12px;font-size:9.5px;color:#8a877f;letter-spacing:1.2px">SPENT VS BUDGET · BY PROGRAM</div><div class="bars">${BH.map((h,i)=>`<i class="${i==1?'o':''}" style="height:${h*100}%"></i>`).join('')}</div><div class="blab"><span>Food</span><span>Youth</span><span>Housing</span><span>Volunteer</span><span>Ops</span></div></div>
+<div class="rows2">${[['Food distribution',.72,'$201k of $280k'],['Youth mentoring',.78,'$109k of $140k'],['Housing navigation',.64,'$122k of $190k']].map(r=>`<div class="pg"><div>${r[0]}</div><div class="tk"><i style="width:${r[1]*100}%"></i></div><div style="color:#666;font-size:11px">${r[2]}</div></div>`).join('')}</div>`}
+const T=['crm','acc','fin'];
+let h=chrome('hopebridge.unify.app/crm',S.crm,crm(0),'d1')+chrome('hopebridge.unify.app/accounting',S.acc,acc(0),'d2')+chrome('hopebridge.unify.app/finance',S.fin,fin(0),'d3');
+h+=chrome('hopebridge.unify.app',S.all,`<div class="vw" id="v0">${crm(1)}</div><div class="vw" id="v1">${acc(1)}</div><div class="vw" id="v2">${fin(1)}</div>`,'d0',`<div class="tabs"><div class="tth" id="tth"></div><div class="tab" id="tb0">CRM</div><div class="tab" id="tb1">Accounting</div><div class="tab" id="tb2">Finance</div></div>`);
+h+=['CRM','Accounting','Finance'].map((x,i)=>`<div class="flab mono" id="fl${i}">▢ ${x}</div>`).join('');
+$('#cards').innerHTML=h;
+// fix d0 main padding: views handle padding
+$('#d0 .main').style.padding='0';
+// selection boxes
+$('#d3 .main').insertAdjacentHTML('beforeend','<div class="sel" id="s3"><i class="a"></i><i class="b"></i><i class="c"></i><i class="dd"></i><span class="dim mono" id="dm">610 × 200</span></div>');
+$('#d2 .main').insertAdjacentHTML('beforeend','<div class="sel" id="s2"></div>');
+$('#d1 .main').insertAdjacentHTML('beforeend','<div class="sel" id="s1"></div>');
+// moving kanban card
+const hb=$('#d1 .hb');
+// cursors
+const C=[];function mk(n){const d=document.createElement('div');d.className='cur';d.innerHTML='<svg width="26" height="26" viewBox="0 0 26 26"><path d="M3.6 4.3C3.1 3.2 4.2 2.1 5.3 2.6L22.6 9.4C23.9 9.9 23.8 11.7 22.5 12.1L15.3 14.3C14.8 14.5 14.5 14.8 14.3 15.3L12.1 22.5C11.7 23.8 9.9 23.9 9.4 22.6Z" fill="#0b0b0b" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div class="lab">'+n+'</div>';d.ph=C.length*2.1;document.body.appendChild(d);const r=document.createElement('div');r.className='rip';document.body.appendChild(r);C.push({d,r})}
+mk('Agent 1');mk('Agent 2');mk('Agent 3');
+function pt(sel,fx=.5,fy=.5,dx=0,dy=0){const el=typeof sel=='string'?$(sel):sel,b=el.getBoundingClientRect();return[b.left+b.width*fx+dx,b.top+b.height*fy+dy]}
+function agent(i,t,start,acts,vis,lab){const c=C[i];let k=0;
+ const pos=tt=>{let X=start[0],Y=start[1],P=false;for(const a of acts){if(a[0]=='c')continue;if(tt<a[1])break;const Tg=a[3]();if(a[0]=='h'){X=Tg[0];Y=Tg[1];if(tt<=a[2])P=true;continue}
+  const u=E(seg(tt,a[1],a[2])),dx=Tg[0]-X,dy=Tg[1]-Y,bd=Math.sin(Math.PI*u)*.12*((k++)%2?-1:1);X=X+dx*u-dy*bd;Y=Y+dy*u+dx*bd}return[X,Y,P]};
+ let [x,y,pr]=pos(t);k=0;const [x0]=pos(t-.05);const ang=Math.max(-12,Math.min(12,(x-x0)*.3));let sc=pr?.88:1,rp=0;
+ acts.forEach(a=>{if(a[0]!='c')return;const d=t-a[1];if(d>-.08&&d<.1)sc=.85;if(d>=0&&d<.45)rp=d/.45});
+ x+=2.5*Math.sin(t*1.6+c.d.ph);y+=2.2*Math.cos(t*1.25+c.d.ph);
+ c.d.style.opacity=vis;c.d.style.transform=`translate(${x-4}px,${y-4}px) scale(${sc})`;c.d.style.transformOrigin='4px 4px';c.d.firstChild.style.transform=`rotate(${ang}deg)`;c.d.firstChild.style.transformOrigin='4px 4px';
+ c.r.style.left=x+'px';c.r.style.top=y+'px';c.r.style.opacity=rp?(1-rp)*.8*vis:0;c.r.style.transform=`scale(${.5+rp*1.4})`;$('.lab',c.d).textContent=lab}
+function place(el,cx,cy,s,r,o,z){el.style.transform=`translate(${cx-400}px,${cy-250}px) rotate(${r}deg) scale(${s})`;el.style.opacity=o;el.style.zIndex=z}
+// layouts
+const P0=[640,385,.8,0];
+const FAN=[[300,310,.6,-10],[640,225,.6,0],[980,310,.6,10]];
+const ROW=[[230,392,.48,0],[640,392,.48,0],[1050,392,.48,0]];
+function mix(a,b,u){return a.map((v,i)=>lerp(v,b[i],u))}
+function render(t){
+ const d=[$('#d1'),$('#d2'),$('#d3')],d0=$('#d0');
+ // phases
+ const uIn=EO(seg(t,0,.8)),uFan=E(seg(t,1.0,2.3)),uRow=E(seg(t,2.4,3.3)),uBack=[0,1,2].map(i=>E(seg(t,6.0+i*.12,6.9+i*.12)));
+ // d0
+ let s0=P0[2]*(.96+.04*uIn)*(1-.12*uRow),o0=uIn*(1-E(seg(t,2.35,2.75))),z0=t<2.3?10:4,y0=P0[1]+(1-uIn)*40+uRow*30;
+ const land=E(seg(t,6.85,7.25));if(t>=6.8){o0=EO(seg(t,6.8,7.0));s0=P0[2]*(1.04-.04*land);y0=P0[1]-16*(1-land);z0=10}
+ place(d0,P0[0],y0,s0+.01*seg(t,7.2,9),0,o0,z0);
+ const STK=[[P0[0],P0[1]+14,.78,-2],[P0[0],P0[1]+6,.78,0],[P0[0],P0[1]+22,.78,2]];
+ d.forEach((el,i)=>{let p=[P0[0],P0[1]+6,.74,0];p=mix(p,FAN[i],uFan);p=mix(p,ROW[i],uRow);if(t>=6.0)p=mix(ROW[i],STK[i],uBack[i]);
+  let o=uFan>0?Math.min(1,uFan*3):0;if(t>=6.0)o=1-seg(t,7.1,7.3);place(el,p[0],p[1],p[2],p[3],o,i==1?6:5)});
+ const ub=uRow*(1-E(seg(t,5.9,6.6)));$('#board').style.opacity=ub;$('#board').style.transform=`scale(${.97+.03*ub})`;
+ [0,1,2].forEach(i=>{const f=$('#fl'+i),b=d[i].getBoundingClientRect();f.style.left=b.left+'px';f.style.top=(b.top-18)+'px';f.style.opacity=ub;f.classList.toggle('on',t>3.4&&t<5.6&&ub>0)});
+ // --- edits (board) ---
+ // finance chart resize
+ const fc=$('#fch'),gr=E(seg(t,3.9,4.7));fc.style.height=(200+50*gr)+'px';
+ const s3=$('#s3'),fr=fc.getBoundingClientRect();
+ const so=t>3.75&&t<5.7?1:0;s3.style.opacity=so*ub;s3.style.left=(fc.offsetLeft-4)+'px';s3.style.top=(fc.offsetTop+16-4)+'px';s3.style.width=(fc.offsetWidth+8)+'px';s3.style.height=(fc.offsetHeight+8)+'px';
+ $('#dm').textContent=`610 × ${Math.round(200+50*gr)}`;
+ // accounting cell edit
+ const ec=$('#ec');const ty=seg(t,4.15,4.75),v='$4,250',n=Math.round(v.length*ty);
+ ec.innerHTML=t<4.1?'$4,000':(v.slice(0,n)||'')+(t<4.95?'<span class="caret"></span>':'');ec.style.color=t>4.1?'#111':'';
+ const s2=$('#s2'),ecb=ec.parentElement;
+ s2.style.opacity=(t>3.95&&t<5.7?1:0)*ub;s2.style.left=(ecb.offsetLeft+ecb.parentElement.offsetLeft+ec.offsetLeft-2)+'px';
+ s2.style.top=(ecb.offsetTop+ecb.parentElement.offsetTop+3)+'px';s2.style.width=(ec.offsetWidth+6)+'px';s2.style.height='32px';
+ // crm drag
+ const g=E(seg(t,3.95,4.75)),cols=$$('#d1 .col');const src=cols[1],dst=cols[2];
+ const sx=src.offsetLeft+10,sy=src.offsetTop+28,dx=dst.offsetLeft+10,dy=dst.offsetTop+28+66;
+ hb.style.position='relative';hb.style.zIndex=4;hb.style.transform=`translate(${(dx-sx)*g}px,${(dy-sy)*g}px) rotate(${Math.sin(Math.PI*g)*-4}deg)`;
+ hb.style.boxShadow=(t>3.9&&t<4.85)?'0 14px 26px rgba(20,30,40,.22)':'';
+ const s1=$('#s1');s1.style.opacity=(t>3.85&&t<4.9?1:0)*ub;
+ s1.style.left=(sx-3+(dx-sx)*g+$('#d1 .cols').offsetLeft)+'px';s1.style.top=(sy-3+(dy-sy)*g+$('#d1 .cols').offsetTop)+'px';s1.style.width=(hb.offsetWidth+6)+'px';s1.style.height=(hb.offsetHeight+6)+'px';s1.style.transform=hb.style.transform.replace(/translate\([^)]*\)/,'');
+ // agents
+ const vis=EO(seg(t,2.9,3.3))*(1-seg(t,5.6,6.1));
+ agent(0,t,[1330,640],[['m',2.9,3.6,()=>pt('#fch',.5,.5)],['c',3.75],['m',3.75,3.9,()=>pt('#s3 .dd',.5,.5)],['h',3.9,4.7,()=>pt('#s3 .dd',.5,.5)],['m',4.9,5.9,()=>[1340,700]]],vis,t<3.75?'Agent 1':t<4.9?'Agent 1 · resizing the chart':'Agent 1');
+ agent(1,t,[-60,620],[['m',2.95,3.7,()=>pt(hb,.4,.45)],['c',3.85],['h',3.9,4.75,()=>pt(hb,.4,.45)],['m',4.95,5.9,()=>[-80,690]]],vis,t<3.8?'Agent 2':t<4.95?'Agent 2 · moving a pledge':'Agent 2');
+ agent(2,t,[640,760],[['m',3.0,3.8,()=>pt('#ec',.6,.6)],['c',3.95],['c',4.05],['m',4.9,5.9,()=>[700,780]]],vis,t<3.9?'Agent 3':t<4.95?'Agent 3 · editing a ledger entry':'Agent 3');
+ // unified tabs
+ const tabI=t<7.6?0:t<8.2?1:2;const tw=E(seg(t,7.45,7.75))+E(seg(t,8.05,8.35));
+ const tbs=[0,1,2].map(i=>$('#tb'+i));const L0=tbs[Math.floor(tw)],L1=tbs[Math.min(2,Math.floor(tw)+1)],f=tw-Math.floor(tw);
+ const th=$('#tth');th.style.left=lerp(L0.offsetLeft,L1.offsetLeft,f)+'px';th.style.width=lerp(L0.offsetWidth,L1.offsetWidth,f)+'px';
+ tbs.forEach((b,i)=>b.classList.toggle('on',i==Math.round(tw)));
+ [0,1,2].forEach(i=>{const v=$('#v'+i),o=cl(1-Math.abs(tw-i)*2.2);v.style.opacity=o;v.style.transform=`translateY(${(i-tw)*14}px)`});
+ return 0}
+window.render=render;
+</script></body></html>

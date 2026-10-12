@@ -2,3 +2,10 @@
 **/.DS_Store
 node_modules/
 wordmark-lab.html
+
+# Unify recap working files
+assets/gloo/raw/
+assets/gloo/bts/
+assets/gloo/fonts/
+assets/gloo/coast.webp
+_wt.tmp

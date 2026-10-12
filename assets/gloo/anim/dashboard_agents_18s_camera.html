@@ -1,0 +1,309 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;background:transparent;overflow:hidden;font-family:Inter,sans-serif;color:#151515}
+.mono{font-family:'IBM Plex Mono',monospace}
+#stage{position:absolute;inset:0;perspective:1800px}
+#grp{position:absolute;left:50%;top:0;width:1210px;height:740px;margin-left:-605px;transform-origin:50% 0}
+#pills{position:absolute;left:0;top:0;height:60px;display:flex;gap:14px}
+.pl0{position:relative;z-index:2;height:60px;padding:0 30px;border-radius:30px;font-size:26px;font-weight:500;line-height:60px;color:rgba(255,255,255,.92);background:rgba(70,82,84,.30);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);white-space:nowrap}
+.pl0.on{color:#111}
+#thumb{position:absolute;top:0;height:60px;border-radius:30px;background:#fff;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+#win{position:absolute;left:0;top:80px;width:1210px;height:660px;background:#fbfaf8;border-radius:26px;border:1px solid #e4e1dc;box-shadow:0 40px 90px rgba(20,30,40,.28),0 8px 24px rgba(20,30,40,.16)}
+#bar{height:50px;border-bottom:1px solid #e9e6e1;position:relative;border-radius:26px 26px 0 0}
+.dots{position:absolute;left:22px;top:20px}.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d6d3ce;margin-right:7px}
+#url{position:absolute;left:380px;width:420px;height:26px;top:12px;background:#f0eeea;border-radius:7px;font-size:11.5px;color:#7a7a7a;text-align:center;line-height:26px;letter-spacing:.5px}
+#sw{position:absolute;right:18px;top:12px;border:1px solid #d3d0ca;border-radius:5px;font-size:10px;padding:5px 8px;color:#666;letter-spacing:1px}
+#side{position:absolute;left:0;top:50px;bottom:0;width:232px;border-right:1px solid #e9e6e1;padding:20px 12px}
+.org{display:flex;gap:10px;align-items:flex-start;margin-bottom:28px;padding-left:4px}
+.av{width:26px;height:26px;border-radius:7px;background:#ebe8e3;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.org b{font-weight:500;font-size:14px;display:block}.org small{font-size:11px;color:#8a877f}
+.sh{font-size:10px;color:#9a978f;letter-spacing:1.5px;margin:0 0 8px 6px}
+.it{display:flex;justify-content:space-between;font-size:13.5px;color:#3a3a3a;padding:7px 10px;border-radius:8px}
+.it.on{background:#eeece7;color:#111}.it span{font-size:11px;color:#8a877f}
+.sg{position:absolute;left:12px;right:12px;top:94px}
+#addm{position:absolute;left:12px;right:12px;bottom:18px;border:1.5px dashed #d6d3ce;border-radius:10px;font-size:12.5px;color:#8a877f;padding:9px 12px}
+#ws{position:absolute;left:12px;right:12px;top:318px}
+#main{position:absolute;left:232px;top:50px;width:670px;bottom:0}
+#req{position:absolute;right:0;top:50px;bottom:0;width:308px;border-left:1px solid #e9e6e1}
+.view{position:absolute;inset:0;padding:20px 22px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:16px;height:32px}
+.hd h1{font-size:18px;font-weight:500;white-space:nowrap}
+.caret{display:inline-block;width:1.5px;height:19px;background:#111;vertical-align:-3px;margin-left:1px}
+.tag{font-size:10px;border:1px solid #d3d0ca;border-radius:5px;padding:3px 7px;color:#666;letter-spacing:1px;white-space:nowrap}
+.btn{font-size:12.5px;border-radius:20px;padding:7px 15px;border:1px solid #d3d0ca;color:#222}
+.btn.k{background:#111;color:#fff;border-color:#111}
+.stats{display:flex;gap:10px;margin-bottom:18px;height:154px;position:relative}
+.st{flex:1 1 0;min-width:0;background:#f3f1ed;border-radius:14px;padding:14px 15px;height:154px;position:relative}
+.st .l{font-size:10px;color:#8a877f;letter-spacing:1.4px}
+.st .v{font-size:30px;margin-top:10px}
+.st .s{position:absolute;bottom:14px;font-size:11.5px;color:#8a877f}
+.st svg{position:absolute;left:15px;bottom:38px;width:calc(100% - 30px);height:34px;overflow:visible}
+.st path{vector-effect:non-scaling-stroke;fill:none;stroke:#2a2a2a;stroke-width:1.3}
+.ph{position:absolute;border:1.5px dashed #d6d3ce;border-radius:14px}
+.tbl{border:1px solid #e7e4df;border-radius:14px;overflow:hidden;position:relative;height:270px;background:#fff}
+.tr{display:grid;grid-template-columns:150px 120px 120px 92px 1fr;font-size:13px;padding:0 14px;height:44px;align-items:center;border-top:1px solid #eeebe6;background:#fff;color:#1a1a1a}
+.tr.th{font-size:10px;color:#8a877f;letter-spacing:1.2px;border-top:0;height:38px;background:#fbfaf8;position:relative;z-index:2}
+.tr>div{white-space:nowrap;overflow:hidden}.tr .m{color:#666}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#111;margin-right:6px;vertical-align:1px}
+.dot.o{background:transparent;border:1px solid #111}.dot.g{background:#aaa}
+.chip{font-size:11px;border-radius:10px;padding:2px 8px;background:#111;color:#fff}
+.rq{position:absolute;left:18px;right:18px;top:20px}
+.card{background:#fff;border:1px solid #e7e4df;border-radius:14px;padding:16px 14px;margin-top:10px}
+.card q{font-size:14px;line-height:1.45;display:block;quotes:none}
+.card .by{font-size:11px;color:#8a877f;margin:10px 0 12px;padding-bottom:12px;border-bottom:1px solid #eceae5}
+.pi{font-size:13px;color:#333;margin:9px 0;line-height:1.35}.pi b{color:#aaa;font-weight:400;margin-right:9px}
+.pill{margin-top:10px;border:1px solid #dcd8d2;border-radius:20px;font-size:12px;padding:9px 13px;color:#333;background:#f3f1ed;white-space:nowrap}
+.pill.ok{background:#111;color:#fff;border-color:#111}
+.pill .dot{background:#999}.pill.ok .dot{background:#fff}
+#ask{position:absolute;left:18px;right:18px;bottom:18px;height:44px;border:1px solid #e0ddd8;border-radius:22px;font-size:12.5px;color:#999;padding:0 14px;line-height:44px}
+#ask i{position:absolute;right:7px;top:7px;width:28px;height:28px;border-radius:50%;background:#111}
+.hl{box-shadow:inset 0 0 0 999px rgba(0,0,0,.035)}
+.cur{position:absolute;left:0;top:0;width:26px;height:26px;z-index:30;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.cur .lab{position:absolute;left:21px;top:21px;background:#0b0b0b;color:#fff;font:500 11px Inter;padding:3px 8px;border-radius:10px;white-space:nowrap;border:1px solid rgba(255,255,255,.18)}
+.rip{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(17,17,17,.55);z-index:29;opacity:0}
+
+.fc{flex:2 1 0}.fd{flex:1.15 1 0}
+.bars{position:absolute;left:15px;right:15px;top:34px;bottom:26px;display:flex;justify-content:space-around;align-items:flex-end}
+.bar{position:relative;width:30px;height:100%;background:#e7e3dc;border-radius:7px;overflow:hidden}.bar i{position:absolute;left:0;right:0;bottom:0;background:#2a2a2a;border-radius:7px}
+.bar.fl i{background:#c2742a}
+.bl{position:absolute;left:15px;right:15px;bottom:8px;display:flex;justify-content:space-around;font-size:10px;color:#8a877f}.bl span{width:52px;text-align:center}
+#thr{position:absolute;left:12px;right:12px;height:0;border-top:1.5px dashed #c2742a}#thr b{position:absolute;right:0;top:-18px;font:500 10px 'IBM Plex Mono';color:#c2742a;background:#f3f1ed;padding:0 3px}
+.st svg.dn{left:15px;top:46px;bottom:auto;width:72px;height:72px}
+.fd .v{position:absolute;left:98px;top:52px;font-size:28px}.fd .s{left:98px;bottom:auto;top:94px}
+.pg{display:grid;grid-template-columns:150px 1fr 150px 96px;align-items:center;gap:12px;height:44px;padding:0 16px;border-top:1px solid #eeebe6;font-size:13px}
+.pg .tk{height:7px;border-radius:4px;background:#ece9e3;overflow:hidden}.pg .tk i{display:block;height:100%;background:#2a2a2a;border-radius:4px}
+.pg.fl .tk i{background:#c2742a}.chip.am{background:#c2742a}
+.wk{display:grid;grid-template-columns:70px repeat(7,1fr);grid-template-rows:38px repeat(3,1fr);height:100%}
+.wk .dh{font:500 10px 'IBM Plex Mono';color:#8a877f;letter-spacing:1px;padding:12px 6px;border-bottom:1px solid #eeebe6}
+.wk .tm{font:500 10px 'IBM Plex Mono';color:#8a877f;padding:10px 10px;border-top:1px solid #f1eee9}
+.wk .cl{border-top:1px solid #f1eee9;border-left:1px solid #f4f2ee;padding:6px 4px;position:relative}
+.sb{border-radius:9px;background:#f0ede7;padding:6px 7px;font-size:11px;line-height:1.3;color:#222}.sb small{display:block;color:#8a877f;font-size:10px}
+.sb.dk{background:#1f1f1f;color:#fff}.sb.dk small{color:#bdbdbd}
+.sb.op{background:transparent;border:1.5px dashed #c2742a;color:#c2742a}.sb.op small{color:#c2742a}
+.vs{display:flex;gap:8px;margin-bottom:12px}.vs span{font-size:12px;border:1px solid #e0ddd8;border-radius:16px;padding:5px 11px;color:#333;background:#fff}.vs b{font-weight:600}
+
+.lift{box-shadow:0 22px 40px rgba(20,30,40,.22),0 4px 10px rgba(20,30,40,.12)}
+#askb{transition:none}.cr{display:inline-block;width:1.5px;height:15px;background:#111;vertical-align:-3px;margin-left:1px}.spin{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c2742a;margin-right:6px;vertical-align:1px}#askt{position:absolute;left:14px;right:44px;top:0;bottom:0;overflow:hidden;white-space:nowrap}#aski{display:inline-block;will-change:auto}#askb svg{position:absolute;left:7px;top:7px}.cur.me svg path{fill:#fff;stroke:#111}.cur .lab{font-size:12.5px!important;padding:4px 11px!important;border-radius:12px!important;left:24px!important;top:23px!important}</style></head><body><div id="stage"><div id="grp">
+<div id="pills"><div id="thumb"></div></div>
+<div id="win"><div id="bar"><span class="dots"><i></i><i></i><i></i></span><div id="url" class="mono">hopebridge.unify.app/cases</div><div id="sw" class="mono">SAMPLE WORKSPACE</div></div>
+<div id="side"><div class="org"><div class="av">H</div><div><b>HopeBridge</b><small class="mono">Built from 1 interview</small></div></div><div id="sgs"></div><div id="ws"></div><div id="addm">+ Add module</div></div>
+<div id="main"></div><div id="req"><div id="rqs"></div><div id="ask"><span id="askt">Ask for a change in plain words…</span><i id="askb"></i></div></div>
+</div></div></div>
+<script>
+const V={
+cases:{url:'cases',sec:'CASES',nav:[['Today'],['Intake','14'],['Open cases','96'],['Follow-ups','9'],['Outcomes']],on:1,title:'Intake queue',tag:'HOUSING NAVIGATION',
+st:[['NEW REFERRALS','14','this week','M0 28 L24 20 L48 24 L72 14 L96 18 L120 8 L144 12 L170 4'],['AVG. WAIT','1.8 days','down from 4.1','M0 6 L30 8 L55 8 L80 16 L110 20 L135 24 L170 27'],['HOUSED','23','this quarter','M0 30 L40 26 L80 20 L120 14 L170 6']],
+cols:['HOUSEHOLD','REFERRED BY','NEED','WAITING','NEXT STEP'],
+rows:[['Household #2291','County 211','Rent assistance','o|3 days','Call back'],['Household #2288','School counselor','Emergency shelter','|Today','Assign worker'],['Household #2284','Walk-in','Food + utilities','g|1 day','Schedule visit'],['Household #2279','Hospital SW','Rent assistance','g|2 days','Collect docs'],['Household #2276','Partner pantry','Deposit help','|Today','Eligibility check']],
+q:'“Build us an intake queue for housing referrals.”',by:'Lena Cho · Intake',it:['Read referral emails into Intake','Track wait time and households housed','Hold for a caseworker to confirm']},
+finance:{url:'finance',sec:'FINANCE',nav:[['Overview'],['Budget'],['Transactions','1204'],['Restricted funds','6'],['Reports']],on:1,title:'Budget vs actual',tag:'FY 2026 · Q3',
+st:[['SPENT TO DATE','$612k','68% of budget','M0 28 L40 24 L80 24 L120 18 L170 10'],['RESTRICTED','$148k','6 open funds','M0 8 L30 8 L55 14 L80 14 L110 20 L135 24 L170 24'],['CASH RUNWAY','5.2 mo','at current burn','M0 28 L30 28 L60 10 L90 26 L120 10 L170 10']],
+cols:['PROGRAM','BUDGET','ACTUAL','VARIANCE','FUND'],
+rows:[['Food distribution','$280,000','$201,400','|On track','Unrestricted'],['Youth mentoring','$140,000','$108,900','o|Watch','Delgado grant'],['Housing navigation','$190,000','$121,750','|On track','County contract'],['Volunteer program','$60,000','$38,200','g|Under','Unrestricted'],['Operations','$230,000','$141,600','|On track','Unrestricted']],
+q:'“Flag grants before they go over budget.”',by:'Ana Ruiz · Finance',it:['Alert at 85% of a restricted fund','Weekly digest to the program lead','Show the flag on Budget vs actual']},
+volunteers:{url:'volunteers',sec:'VOLUNTEERS',nav:[['Schedule'],['Shifts','24'],['People','86'],['Hours'],['Messages','3']],on:1,title:"This week's shifts",tag:'FOOD DISTRIBUTION',
+st:[['ACTIVE VOLUNTEERS','86','12 new this month','M0 26 L30 24 L60 20 L90 18 L120 12 L170 6'],['SHIFTS FILLED','91%','up from 74%','M0 26 L40 22 L80 16 L120 12 L170 5'],['HOURS','1,240','this quarter','M0 28 L30 22 L60 24 L90 14 L120 16 L170 8']],
+cols:['VOLUNTEER','ROLE','SHIFT','STATUS','NEXT'],
+rows:[['Maya Chen','Driver','Sat 9am','|Confirmed','Route sent'],['Jordan Ellis','Packer','Sat 9am','|Confirmed','Reminder set'],['Priya Natarajan','Intake desk','Sun 1pm','o|Pending','Text sent'],['Sam Okafor','Driver','Sun 1pm','g|Open','Find cover'],['Lee Ortiz','Shift lead','Mon 4pm','|Confirmed','Brief sent']],
+q:'“Text volunteers when a shift opens up.”',by:'Marcus Bell · Volunteers',it:['Spot open shifts 48 hours out','Text the standby list first','Confirm the swap with the lead']}};
+const PILLS=['CRM','Finance','Cases','Volunteers','Grants'],PK={Finance:'finance',Cases:'cases',Volunteers:'volunteers'};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pl=$('#pills');PILLS.forEach(p=>pl.insertAdjacentHTML('beforeend',`<div class="pl0" data-k="${PK[p]||''}">${p}</div>`));
+$('#ws').innerHTML='<div class="sh mono">WORKSPACE</div>'+['CRM','Grants','Settings'].map(x=>`<div class="it">${x}</div>`).join('');
+function dot(s){const [c,t]=s.split('|');return `<span class="dot ${c}"></span>${t}`}
+for(const k in V){const v=V[k];
+$('#sgs').insertAdjacentHTML('beforeend',`<div class="sg" id="sg_${k}"><div class="sh mono">${v.sec}</div>${v.nav.map((n,i)=>`<div class="it${i==v.on?' on':''} nv">${n[0]}${n[1]?'<span>'+n[1]+'</span>':''}</div>`).join('')}</div>`);
+$('#main').insertAdjacentHTML('beforeend',`<div class="view" id="v_${k}"><div class="hd cmp"><h1 id="h_${k}">${v.title}</h1><span class="tag mono">${v.tag}</span><span style="flex:1"></span><span class="btn">Filter</span><span class="btn k nb">New</span></div>
+<div class="stats">${v.st.map((s,i)=>`<div class="st cmp" id="s_${k}${i}"><div class="l mono">${s[0]}</div><div class="v">${s[1]}</div><svg viewBox="0 0 170 34" preserveAspectRatio="none"><path d="${s[3]}"/></svg><div class="s">${s[2]}</div></div>`).join('')}</div>
+<div class="tbl cmp" id="t_${k}"><div class="tr th mono">${v.cols.map(c=>`<div>${c}</div>`).join('')}</div><div class="rows">${v.rows.map((r,i)=>`<div class="tr rw" id="r_${k}${i}"><div>${r[0]}</div><div class="m">${r[1]}</div><div class="m">${r[2]}</div><div class="vr">${dot(r[3])}</div><div class="m">${r[4]}</div></div>`).join('')}</div></div></div>`);
+$('#rqs').insertAdjacentHTML('beforeend',`<div class="rq" id="q_${k}"><div class="sh mono">REQUESTS</div><div class="card cmp" id="c_${k}"><q>${v.q}</q><div class="by mono">${v.by}</div>${v.it.map(x=>`<div class="pi"><b>+</b>${x}</div>`).join('')}<div class="pill" id="p_${k}"><span class="dot"></span><span class="pt">Waiting for approval at Unify</span></div></div></div>`)}
+$('#v_cases .rows').insertAdjacentHTML('afterbegin',`<div class="tr rw" id="rn"><div>Household #2297</div><div class="m">Hospital SW</div><div class="m">Rent assistance</div><div class="vr">${dot('|Today')}</div><div class="m">Call back</div></div>`);
+
+(function(){const f=$('#v_finance'),hd=$('.hd',f).outerHTML,P=[['Food','Food distribution',72,'$201k of $280k','|On track'],['Youth','Youth mentoring',78,'$109k of $140k','o|Watch'],['Housing','Housing navigation',64,'$122k of $190k','|On track'],['Volunteer','Volunteer program',64,'$38k of $60k','g|Under'],['Ops','Operations',62,'$142k of $230k','|On track']];
+f.innerHTML=hd+`<div class="stats"><div class="st fc cmp" id="s_finance0"><div class="l mono">SPENT VS BUDGET · BY PROGRAM</div><div class="bars">${P.map((p,i)=>`<div class="bar" id="b_f${i}"><i style="height:${p[2]}%"></i></div>`).join('')}<div id="thr"><b>ALERT 85%</b></div></div><div class="bl">${P.map(p=>`<span>${p[0]}</span>`).join('')}</div></div>
+<div class="st fd cmp" id="s_finance1"><div class="l mono">RESTRICTED</div><svg class="dn" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#e7e3dc" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="#2a2a2a" stroke-width="5" stroke-dasharray="58 88" transform="rotate(-90 18 18)"/><circle cx="18" cy="18" r="14" fill="none" stroke="#c2742a" stroke-width="5" stroke-dasharray="14 88" stroke-dashoffset="-60" transform="rotate(-90 18 18)"/></svg><div class="v">$148k</div><div class="s">6 open funds</div></div></div>
+<div class="tbl cmp" id="t_finance">${P.map((p,i)=>`<div class="pg" id="r_finance${i}"><div>${p[1]}</div><div class="tk"><i style="width:${p[2]}%"></i></div><div class="m" style="color:#666">${p[3]}</div><div class="vr">${dot(p[4])}</div></div>`).join('')}</div>`;
+f.querySelector('.tbl').style.paddingTop='4px';
+const v=$('#v_volunteers'),vh=$('.hd',v).outerHTML,D=['MON','TUE','WED','THU','FRI','SAT','SUN'],TM=['9 AM','1 PM','5 PM'];
+const S={'0,0':['Pantry','4/4'],'1,1':['Intake','2/2'],'2,0':['Pantry','4/4'],'3,2':['Tutoring','3/3'],'4,1':['Intake','2/2'],'5,0':['Delivery','5/5','dk'],'5,1':['Pantry','6/6'],'6,1':['Delivery','4/5','op'],'6,2':['Sort','3/3'],'2,2':['Tutoring','2/2'],'0,2':['Sort','3/3']};
+let g='<div class="wk"><div class="dh"></div>'+D.map(d=>`<div class="dh">${d}</div>`).join('');
+TM.forEach((tm,r)=>{g+=`<div class="tm">${tm}</div>`;D.forEach((d,c)=>{const x=S[c+','+r];g+=`<div class="cl">${x?`<div class="sb ${x[2]||''}" ${x[2]=='op'?'id="opn"':''}>${x[0]}<small>${x[2]=='op'?'Open · 1 needed':x[1]+' filled'}</small></div>`:''}</div>`})});
+v.innerHTML=vh+`<div class="vs cmp"><span><b>86</b> active</span><span><b>91%</b> shifts filled</span><span><b>1,240</b> hours this quarter</span></div><div class="tbl cmp" id="t_volunteers" style="height:400px">${g}</div></div>`;
+})();
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},EO=x=>1-Math.pow(1-cl(x),3),EB=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+function op(el,o,dy=0,sc=1){el.style.opacity=o;el.style.transform=`translate(0,${dy}px) scale(${sc})`}
+// ---- cursors
+const C=[];function mk(n){const d=document.createElement('div');d.className='cur';d.innerHTML='<svg width="26" height="26" viewBox="0 0 26 26"><path d="M3.6 4.3C3.1 3.2 4.2 2.1 5.3 2.6L22.6 9.4C23.9 9.9 23.8 11.7 22.5 12.1L15.3 14.3C14.8 14.5 14.5 14.8 14.3 15.3L12.1 22.5C11.7 23.8 9.9 23.9 9.4 22.6Z" fill="#0b0b0b" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div class="lab">'+n+'</div>';d.ph=C.length*2.1;document.body.appendChild(d);const r=document.createElement('div');r.className='rip';document.body.appendChild(r);C.push({d,r})}
+mk('Agent');mk('Agent');mk('Agent');
+function pt(sel,fx=.5,fy=.5,dx=0,dy=0){const el=typeof sel=='string'?$(sel):sel,b=el.getBoundingClientRect();return[b.left+b.width*fx+dx,b.top+b.height*fy+dy]}
+// acts: ['m',t0,t1,()=>xy] move | ['h',t0,t1,()=>xy] hold-pressed follow | ['c',t] click
+function agent(i,t,start,acts,vis){const c=C[i];let x=start[0],y=start[1],pr=false,rp=0,rx=0,ry=0,k=0;
+const pos=tt=>{let X=start[0],Y=start[1],P=false;for(const a of acts){if(a[0]=='c')continue;if(tt<a[1])break;const T=a[3]();if(a[0]=='h'){X=T[0];Y=T[1];if(tt<=a[2])P=true;continue}
+const u=E(seg(tt,a[1],a[2])),dx=T[0]-X,dy=T[1]-Y,bd=Math.sin(Math.PI*u)*.14*((k++)%2?-1:1);X=X+dx*u-dy*bd;Y=Y+dy*u+dx*bd}return[X,Y,P]};
+[x,y,pr]=pos(t);k=0;const [x0]=pos(t-.05);const ang=Math.max(-14,Math.min(14,(x-x0)*.35));
+let sc=pr?.88:1;acts.forEach(a=>{if(a[0]!='c')return;const d=t-a[1];if(d>-.08&&d<.1)sc=.85;if(d>=0&&d<.45)rp=d/.45});
+x+=3*Math.sin(t*1.6+c.d.ph);y+=2.6*Math.cos(t*1.25+c.d.ph);
+c.d.style.opacity=vis;c.d.style.transform=`translate(${x-4}px,${y-4}px) scale(${sc})`;c.d.style.transformOrigin='4px 4px';c.d.firstChild.style.transform=`rotate(${ang}deg)`;c.d.firstChild.style.transformOrigin='4px 4px';
+c.r.style.left=x+'px';c.r.style.top=y+'px';c.r.style.opacity=rp?(1-rp)*.8*vis:0;c.r.style.transform=`scale(${.5+rp*1.4})`}
+// drag a component from local offset (sx,sy) into place between t0..t1
+function dragEl(el,t,t0,t1,sx,sy,rot=0){const u=EB(seg(t,t0,t1)),w=1-u,on=t>=t0-.3;el.style.opacity=t<t0-.3?0:EO(seg(t,t0-.3,t0));
+const lift=t<t1+.05?1:0;el.classList.toggle('lift',lift&&on);el.style.transform=`translate(${sx*w}px,${sy*w}px) rotate(${rot*w}deg) scale(${t<t1?1.03:1})`;el.style.zIndex=t<t1+.05?20:'';}
+function grab(el){return ()=>pt(el,.3,.22)}
+function setGrp(t,mode,T){const s=.74,pillsOn=mode=='live';$('#pills').style.display=pillsOn?'flex':'none';
+const base=pillsOn?98:57,u=mode=='build'?EO(seg(t,0,.8)):EO(seg(t,.8,1.9));
+$('#grp').style.opacity=u;$('#grp').style.transform=`translateY(${base+(1-u)*70}px) rotateX(${(1-u)*7+1.5}deg) scale(${s+.015*u+.01*seg(t,1.9,T)})`;return u}
+function thumbAt(k1,k2,u){const a=$(`.pl0[data-k="${k1}"]`),b=$(`.pl0[data-k="${k2}"]`);const L=a.offsetLeft+(b.offsetLeft-a.offsetLeft)*u,W=a.offsetWidth+(b.offsetWidth-a.offsetWidth)*u;
+const th=$('#thumb');th.style.left=L+'px';th.style.width=W+'px';$$('.pl0').forEach(p=>p.classList.toggle('on',p===(u<.5?a:b)))}
+function showView(k,o,phase){// phase: -1 leaving, +1 entering ; o 0..1 visibility
+['v_','q_','sg_'].forEach(p=>{const el=$('#'+p+k);el.style.display=o>0?'block':'none'});
+const cmps=[$('#sg_'+k),$(`#v_${k} .hd`),...$$(`#v_${k} .st,#v_${k} .vs`),$('#t_'+k),$('#c_'+k)];
+cmps.forEach((el,i)=>{const d=i*.07,uu=cl(o*1.6-d);el.style.opacity=uu;el.style.transform=`translateY(${(1-uu)*(phase<0?-14:18)}px)`});}
+function vswitch(t,a,b,t0){if(t<t0){showView(a,1,0);showView(b,0,0);return}const u1=seg(t,t0,t0+.32),u2=seg(t,t0+.22,t0+.72);
+showView(a,1-u1,-1);showView(b,u2,1);$('#url').textContent='hopebridge.unify.app/'+(u1<.6?V[a].url:V[b].url);}
+function reset(){$$('.view,.rq,.sg').forEach(e=>e.style.display='none');}
+function render(t,mode){reset();
+if(mode=='build'){const T=5.9,o=setGrp(t,'build',T);$('#addm').style.display='block';
+const k='cases';['v_','q_','sg_'].forEach(p=>$('#'+p+k).style.display='block');$('#rn').style.display='none';
+const sts=$$('#v_cases .st'),tb=$('#t_cases'),cd=$('#c_cases');
+dragEl(sts[0],t,.95,1.5,-560,-60,-4);dragEl(sts[2],t,1.15,1.7,600,-40,4);dragEl(sts[1],t,1.35,1.9,40,-380,-3);dragEl(tb,t,1.95,2.6,-260,420,3);dragEl(cd,t,2.45,3.0,420,340,5);
+// stats count after drops
+const cnt=(el,a,b,u,f)=>{$('.v',el).textContent=f(a+(b-a)*EO(u))};
+cnt(sts[0],0,14,seg(t,1.5,2.1),v=>Math.round(v));cnt(sts[1],4.1,1.8,seg(t,1.9,2.5),v=>v.toFixed(1)+' days');cnt(sts[2],0,23,seg(t,1.7,2.3),v=>Math.round(v));
+sts.forEach((s,i)=>{const p=$('path',s),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-EO(seg(t,[1.5,1.9,1.7][i],[2.1,2.5,2.3][i])))});
+$$('#v_cases .rw').forEach((r,i)=>op(r,EO(seg(t,2.6+i*.1,2.85+i*.1)),(1-EO(seg(t,2.6+i*.1,2.85+i*.1)))*-10));
+$$('#c_cases .pi').forEach((e,i)=>op(e,EO(seg(t,3.05+i*.12,3.3+i*.12))));op($('#p_cases'),EO(seg(t,3.4,3.7)));
+// sidebar modules added by clicks
+$$('#sg_cases .nv').forEach((e,i)=>op(e,EO(seg(t,2.35+i*.1,2.6+i*.1)),(1-EO(seg(t,2.35+i*.1,2.6+i*.1)))*6));op($('#sg_cases .sh'),EO(seg(t,2.3,2.5)));
+$$('#ws .it,#ws .sh').forEach((e,i)=>op(e,EO(seg(t,2.9+i*.08,3.15+i*.08))));
+// title typing
+const full='Intake queue',ty=seg(t,3.45,4.05),n=Math.round(full.length*ty),h=$('#h_cases');
+h.innerHTML=(t<3.4?'Untitled view':full.slice(0,n))+((t>3.35&&t<4.4&&(Math.floor(t*4)%2==0||ty<1))?'<span class="caret"></span>':'');
+// placeholders
+// refine: widen AVG WAIT card
+const w=E(seg(t,4.15,4.75));sts[1].style.flexGrow=1+.7*w;sts[0].style.flexGrow=1-.2*w;sts[2].style.flexGrow=1-.2*w;
+const vis=1-seg(t,5.45,5.9);
+agent(0,t,[-80,240],[['m',.2,.95,grab(sts[0])],['h',.95,1.5,grab(sts[0])],['m',1.55,1.95,grab(tb)],['h',1.95,2.6,grab(tb)],['m',2.75,3.35,()=>pt('#h_cases',.25,.5)],['c',3.4],['m',4.3,5.3,()=>[-90,560]]],vis);
+agent(1,t,[1360,600],[['m',.3,1.15,grab(sts[2])],['h',1.15,1.7,grab(sts[2])],['m',1.75,2.45,grab(cd)],['h',2.45,3.0,grab(cd)],['m',3.2,4.1,()=>pt(sts[1],1,.5,-2,0)],['h',4.15,4.75,()=>pt(sts[1],1,.5,-2,0)],['m',4.85,5.6,()=>[1380,260]]],vis);
+agent(2,t,[700,-50],[['m',.4,1.35,grab(sts[1])],['h',1.35,1.9,grab(sts[1])],['m',1.95,2.3,()=>pt('#addm',.4,.5)],['c',2.32],['c',2.62],['m',2.7,2.9,()=>pt('#addm',.45,.5)],['c',2.92],['m',3.6,4.6,()=>pt('#p_cases',.3,.5)],['c',4.65],['m',4.9,5.7,()=>[640,-60]]],vis);
+}else{const T=6.4,o=setGrp(t,'live',T);$('#addm').style.display='none';
+$$('#ws .it,#ws .sh').forEach(e=>op(e,1));
+// live tweaks on cases
+$('#v_cases .rows').style.transform=`translateY(${-44*(1-EO(seg(t,2.2,2.7)))}px)`;op($('#rn'),EO(seg(t,2.25,2.7)));$('#rn').classList.toggle('hl',t>2.2&&t<3.3);
+$('#s_cases0 .v').textContent=t<2.4?'14':'15';
+$$('.vr .dot').forEach((d,i)=>{if(!d.classList.contains('g'))d.style.opacity=.55+.45*Math.cos(t*2.2+i)});
+// view switching: cases -> finance (3.62) -> volunteers (5.1)
+if(t<5.1){vswitch(t,'cases','finance',3.62)}else{vswitch(t,'finance','volunteers',5.1)}
+if(t<3.62)$('#url').textContent='hopebridge.unify.app/cases';
+const u1=E(seg(t,3.55,3.95)),u2=E(seg(t,5.03,5.43));if(t<5.03)thumbAt('cases','finance',u1);else thumbAt('finance','volunteers',u2);
+// refine on finance: widen RESTRICTED, flag Youth mentoring
+const th=E(seg(t,4.3,4.85)),pc=85-10*th,thr=$('#thr');thr.style.bottom=`calc(${pc}% - 1px)`;$('b',thr).textContent='ALERT '+Math.round(pc)+'%';
+const fl=pc<78;$('#b_f1').classList.toggle('fl',fl);$('#r_finance1').classList.toggle('fl',fl);$('#r_finance1').classList.toggle('hl',fl);
+$('#r_finance1 .vr').innerHTML=fl?'<span class="chip am">Flagged</span>':dot('o|Watch');
+const op2=t>6.0,ob=$('#opn');ob.className='sb '+(op2?'dk':'op');ob.innerHTML=op2?'Delivery<small>5/5 · Dana R. added</small>':'Delivery<small>Open · 1 needed</small>';
+const ok=t>5.95,pv=$('#p_volunteers');pv.classList.toggle('ok',ok);$('.pt',pv).textContent=ok?'Approved · live now':'Waiting for approval at Unify';
+const vis=EO(seg(t,3.15,3.5));
+agent(0,t,[-80,120],[['m',3.15,3.55,()=>pt('.pl0[data-k=finance]',.5,.55)],['c',3.6],['m',4.45,5.0,()=>pt('.pl0[data-k=volunteers]',.5,.55)],['c',5.05],['m',5.5,6.4,()=>[-90,300]]],vis);
+agent(1,t,[1370,700],[['m',3.3,4.25,()=>pt('#thr b',.5,.5)],['h',4.3,4.85,()=>pt('#thr b',.5,.5)],['m',4.95,5.6,()=>pt('#opn',.5,.5)],['c',5.98],['m',6.05,6.4,()=>[1380,760]]],vis);
+agent(2,t,[1380,330],[['m',3.4,4.75,()=>pt('#r_finance1 .vr',.35,.5)],['c',4.8],['m',5.2,5.9,()=>pt('#p_volunteers',.3,.5)],['c',5.95],['m',6.05,6.4,()=>[1380,380]]],vis);
+}}
+
+function askType(t,t0,t1,send,txt){const a=$('#askt'),b=$('#askb');if(t<t0||t>send+.05){a.textContent='Ask for a change in plain words…';a.style.color='#999'}else{const n=Math.round(txt.length*seg(t,t0,t1));a.innerHTML=txt.slice(0,n)+(Math.floor(t*5)%2==0||t<t1?'<span class="cr"></span>':'');a.style.color='#111'}
+ const d=t-send;b.style.transform=`scale(${d>-.06&&d<.12?.82:1})`}
+function cardStatus(k,t,tb,tl,ok){const p=$('#p_'+k);const st=t<tl?0:(ok&&t>=ok?2:1);p.classList.toggle('ok',st==2);
+ $('.pt',p).innerHTML=st==0?'3 agents building…':st==1?'Built · waiting for approval at Unify':'Approved · live now';
+ const dd=p.firstElementChild;dd.className=st==0?'spin':'dot';dd.style.opacity=st==0?.4+.6*Math.abs(Math.sin(t*5)):1}
+function renderFull(t){const T=12.3,s=.74;
+ $('#pills').style.display='flex';const u0=EO(seg(t,0,.8));$('#grp').style.opacity=u0;$('#grp').style.transform=`translateY(${98+(1-u0)*70}px) rotateX(${(1-u0)*7+1.5}deg) scale(${s+.015*u0+.008*seg(t,.8,T)})`;
+ $('#addm').style.display='block';
+ // ---------- phase 1: cases build
+ if(t<6.15){['v_','q_','sg_'].forEach(p=>$('#'+p+'cases').style.display='block');$('#url').textContent='hopebridge.unify.app/cases';
+  const sts=$$('#v_cases .st'),tb=$('#t_cases'),cd=$('#c_cases');
+  op(cd,EO(seg(t,2.05,2.4)),(1-EO(seg(t,2.05,2.4)))*120);
+  dragEl(sts[0],t,2.25,2.7,-560,-60,-4);dragEl(sts[2],t,2.4,2.85,600,-40,4);dragEl(sts[1],t,2.55,3.0,40,-380,-3);dragEl(tb,t,3.0,3.5,-260,420,3);
+  const cnt=(el,a,b,u,f)=>{$('.v',el).textContent=f(a+(b-a)*EO(u))};
+  cnt(sts[0],0,14,seg(t,2.7,3.2),v=>Math.round(v));cnt(sts[1],4.1,1.8,seg(t,3.0,3.5),v=>v.toFixed(1)+' days');cnt(sts[2],0,23,seg(t,2.85,3.35),v=>Math.round(v));
+  sts.forEach((x,i)=>{const p=$('path',x),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-EO(seg(t,[2.7,3.0,2.85][i],[3.2,3.5,3.35][i])))});
+  $$('#v_cases .rw').forEach((r,i)=>op(r,EO(seg(t,3.5+i*.08,3.72+i*.08)),(1-EO(seg(t,3.5+i*.08,3.72+i*.08)))*-10));
+  $('#rn').style.display=t<5.2?'none':'grid';$('#v_cases .rows').style.transform=`translateY(${t<5.2?0:-44*(1-EO(seg(t,5.2,5.6)))}px)`;op($('#rn'),EO(seg(t,5.2,5.6)));$('#rn').classList.toggle('hl',t>5.2);
+  $('#s_cases0 .v').textContent=t<5.35?($('#s_cases0 .v').textContent):'15';
+  $$('#sg_cases .nv').forEach((e,i)=>op(e,EO(seg(t,3.25+i*.08,3.5+i*.08)),(1-EO(seg(t,3.25+i*.08,3.5+i*.08)))*6));op($('#sg_cases .sh'),EO(seg(t,3.2,3.4)));
+  $$('#ws .it,#ws .sh').forEach((e,i)=>op(e,EO(seg(t,3.6+i*.06,3.85+i*.06))));
+  const full='Intake queue',ty=seg(t,3.85,4.3),n=Math.round(full.length*ty);$('#h_cases').innerHTML=(t<3.8?'Untitled view':full.slice(0,n))+((t>3.75&&t<4.5)?'<span class="caret"></span>':'');
+  cardStatus('cases',t,2.05,4.5,4.95);
+  thumbAt('cases','finance',0);
+ }else{$$('#ws .it,#ws .sh').forEach(e=>op(e,1));}
+ // ---------- phase 2/3: switches
+ if(t>=6.15&&t<9.5){vswitch(t,'cases','finance',6.15);thumbAt('cases','finance',E(seg(t,6.1,6.5)));}
+ if(t>=9.5){vswitch(t,'finance','volunteers',9.5);thumbAt('finance','volunteers',E(seg(t,9.45,9.85)));}
+ if(t>=6.15){const th=E(seg(t,7.2,7.75)),pc=85-10*th,thr=$('#thr');thr.style.bottom=`calc(${pc}% - 1px)`;$('b',thr).textContent='ALERT '+Math.round(pc)+'%';
+  const fl=pc<78;$('#b_f1').classList.toggle('fl',fl);$('#r_finance1').classList.toggle('fl',fl);$('#r_finance1').classList.toggle('hl',fl);$('#r_finance1 .vr').innerHTML=fl?'<span class="chip am">Flagged</span>':dot('o|Watch');
+  cardStatus('finance',t,6.15,7.0,8.45);
+  const op2=t>10.9,ob=$('#opn');ob.className='sb '+(op2?'dk':'op');ob.innerHTML=op2?'Delivery<small>5/5 · Dana R. added</small>':'Delivery<small>Open · 1 needed</small>';
+  cardStatus('volunteers',t,9.5,10.4,11.4);}
+ // ---------- asks
+ if(t<5.0)askType(t,.7,1.85,2.0,'Build us an intake queue for housing referrals');else if(t<8.5)askType(t,5.05,5.85,6.0,'Flag grants before they go over budget');else askType(t,8.55,9.25,9.4,'Text volunteers when a shift opens up');
+ // ---------- agents
+ const vis=EO(seg(t,2.0,2.3))*(1-seg(t,11.9,12.3));const sts=$$('#v_cases .st'),tb=$('#t_cases');
+ agent(0,t,[-80,240],[['m',1.9,2.25,grab(sts[0])],['h',2.25,2.7,grab(sts[0])],['m',2.72,3.0,grab(tb)],['h',3.0,3.5,grab(tb)],['m',3.55,3.8,()=>pt('#h_cases',.25,.5)],['c',3.82],
+  ['m',5.3,6.05,()=>pt('.pl0[data-k=finance]',.5,.55)],['c',6.1],['m',8.6,9.35,()=>pt('.pl0[data-k=volunteers]',.5,.55)],['c',9.42],['m',10.0,10.85,()=>pt('#opn',.5,.5)],['c',10.9],['m',11.3,12.3,()=>[-90,560]]],vis);
+ agent(1,t,[1360,600],[['m',1.95,2.4,grab(sts[2])],['h',2.4,2.85,grab(sts[2])],['m',2.9,3.2,()=>pt('#addm',.4,.5)],['c',3.22],['c',3.45],['m',3.9,4.9,()=>pt('#p_cases',.3,.5)],['c',4.95],
+  ['m',6.6,7.15,()=>pt('#thr b',.5,.5)],['h',7.2,7.75,()=>pt('#thr b',.5,.5)],['m',7.85,8.4,()=>pt('#p_finance',.3,.5)],['c',8.45],['m',9.6,11.3,()=>pt('#p_volunteers',.3,.5)],['c',11.4],['m',11.6,12.3,()=>[1380,300]]],vis);
+ agent(2,t,[700,-50],[['m',2.0,2.55,grab(sts[1])],['h',2.55,3.0,grab(sts[1])],['m',3.1,4.4,()=>pt(sts[1],1,.5,-2,0)],['h',4.4,4.9,()=>pt(sts[1],1,.5,-2,0)],
+  ['m',6.7,7.55,()=>pt('#r_finance1 .vr',.35,.5)],['c',7.65],['m',9.7,10.5,()=>pt('#t_volunteers',.6,.3)],['m',11.5,12.3,()=>[640,-60]]],vis);
+ if(t<6.15){const w=E(seg(t,4.4,4.9)),sts2=$$('#v_cases .st');sts2[1].style.flexGrow=1+.7*w;sts2[0].style.flexGrow=1-.2*w;sts2[2].style.flexGrow=1-.2*w}
+}
+const _r=render;window.render=(t,m)=>{if(m=='full'){reset();renderFull(t)}else _r(t,m)};
+
+
+mk('');C[3].d.classList.add('me');C[3].d.querySelector('.lab').remove();
+$('#askb').innerHTML='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 11.5V2.8M3 6.6L7 2.6l4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MAP=[[0,.8],[2.95,1.97],[3.05,2.02],[7.4,5.0],[10.05,5.97],[10.15,6.02],[13.3,8.5],[15.45,9.37],[15.55,9.42],[18,12.3]];
+function remap(T){for(let i=0;i<MAP.length-1;i++){const [a,b]=MAP[i],[c,d]=MAP[i+1];if(T<=c)return b+(d-b)*cl((T-a)/(c-a))}return 12.3}
+const ASKS=[[0.35,2.4,2.95,'Build us an intake queue for housing referrals'],[8.0,9.65,10.1,'Flag grants before they go over budget'],[13.8,15.0,15.5,'Text volunteers when a shift opens up']];
+const ZS=[[-1,0,2.95,3.95],[7.4,8.0,10.1,11.0],[13.2,13.8,15.5,16.35]],ZM=7;
+function boxMap(lx){const box=$('#askt'),r=box.getBoundingClientRect(),k=r.width/box.offsetWidth;return[r.left+lx*k,r.top+r.height/2]}
+function typeAsk(T,a){const [t0,t1,send,txt]=a,box=$('#askt');box.innerHTML='<span id="aski"></span>';const inn=$('#aski');
+ const bp=$('#askb');bp.style.transform=`scale(${(T-send>-.06&&T-send<.12)?.82:1})`;
+ if(T<t0-.25||T>send+.06){inn.textContent='Ask for a change in plain words…';inn.style.color='#999';return {c:boxMap(2),on:0}}
+ const f=txt.length*seg(T,t0,t1),n=Math.min(txt.length,Math.floor(f)),fr=n<txt.length?f-n:0;inn.style.color='#111';
+ const blink=(T<t1||Math.floor(T*3.4)%2==0)?1:0;
+ inn.innerHTML=txt.slice(0,n)+`<span class="cr" style="opacity:${blink}"></span><span id="rs1" style="visibility:hidden">${txt.slice(n,n+1)}</span><span style="visibility:hidden">${txt.slice(n+1)}</span>`;
+ const cx=$('#aski .cr').offsetLeft+fr*($('#rs1').offsetWidth||0),W=box.clientWidth,sc=Math.max(0,cx+8-W);
+ inn.style.transform=`translateX(${-sc}px)`;return {c:boxMap(cx-sc),on:1}}
+function renderLong(T){document.body.style.transform='none';document.body.style.zoom=1;reset();const t=remap(T);renderFull(t);
+ $('#grp').style.opacity=EO(seg(T,0,.45));
+ let ai=T<7.2?0:T<13.1?1:2;const A=ASKS[ai],r=typeAsk(T,A);
+ // user cursor clicks send
+ const sd=A[2];agent(3,T,[...pt('#askb',.5,.5,95,80)],[['m',sd-.75,sd-.1,()=>pt('#askb',.45,.55)],['c',sd],['m',sd+.35,sd+1.4,()=>pt('#askb',.5,.5,260,200)]],EO(seg(T,sd-.8,sd-.5))*(1-seg(T,sd+.7,sd+1.3)));
+ // camera
+ let u=0;for(const [a,b,c,d] of ZS){if(T>=a&&T<=d){u=Math.max(u,T<b?E(seg(T,a,b)):T<c?1:1-E(seg(T,c,d)))}}
+ const Z=Math.pow(ZM,u),bx=pt('#askb');let F=r.c;const w=E(seg(T,A[1]+.05,A[2]-.05));if(T>A[1])F=[F[0]+(bx[0]-F[0])*w,F[1]+(bx[1]-F[1])*w];if(T>A[2])F=bx;
+ const lead=T<A[1]?200:60;const cx=640+(F[0]-lead/Z-640)*u,cy=360+(F[1]-640*0+0-360)*u;
+ if(u>0){document.body.style.zoom=Z;document.body.style.transform=`translate(${640/Z-cx}px,${360/Z-cy}px)`}
+ return u}
+const _r2=window.render;window.render=(t,m)=>{if(m=='long')return renderLong(t);return _r2(t,m)};
+
+const MAP2=[[0,.8],[2.0,1.97],[2.15,2.02],[8.2,5.0],[9.25,5.97],[9.35,6.02],[13.2,8.5],[14.15,9.37],[14.25,9.42],[18,12.3]];
+function remap2(T){for(let i=0;i<MAP2.length-1;i++){const [a,b]=MAP2[i],[c,d]=MAP2[i+1];if(T<=c)return b+(d-b)*cl((T-a)/(c-a))}return 12.3}
+const ASK2=[[0.25,1.65,2.0,'Build us an intake queue for housing referrals'],[8.35,9.0,9.2,'Flag grants before they go over budget'],[13.4,13.95,14.1,'Text volunteers when a shift opens up']];
+const LAB=[[[2.0,2.72,'placing metrics'],[2.72,3.55,'adding the referral table'],[3.55,4.35,'naming the view'],[5.3,6.15,'opening Finance'],[8.6,9.5,'opening Volunteers'],[9.9,10.95,'filling the open shift']],
+ [[1.95,2.88,'placing metrics'],[2.88,3.55,'adding sidebar pages'],[3.85,5.0,'sending for approval'],[6.55,7.8,'setting a 75% alert'],[7.8,8.5,'sending for approval'],[10.6,11.45,'sending for approval']],
+ [[2.0,3.05,'placing metrics'],[3.05,4.95,'resizing wait time'],[6.65,7.7,'flagging Youth mentoring'],[9.65,10.6,'checking shift coverage']]];
+function labels(t){for(let i=0;i<3;i++){let x='';for(const [a,b,l] of LAB[i])if(t>=a&&t<b)x=l;C[i].d.querySelector('.lab').textContent='Agent '+(i+1)+(x?' · '+x:'')}}
+const CAM=()=>{const st=()=>pt('#v_cases .stats',.5,.62),wl=()=>pt('#win',.33,.5),ti=()=>pt('#main',.36,.13),cd=()=>pt('#p_cases',.45,.1),ak=()=>pt('#ask',.5,.2),pl=()=>pt('#grp',.42,.3),th=()=>pt('#thr',.45,.7),rf=()=>pt('#r_finance1',.85,.4),op=()=>pt('#opn',.3,.3),pv=()=>pt('#p_volunteers',.4,.1);
+ return [[0,'c',5],[2.0,'c',5],[2.75,st,2.1],[3.9,st,2.1],[4.5,wl,1.65],[5.4,wl,1.65],[5.85,ti,2.3],[6.75,ti,2.3],[7.2,cd,2.0],[8.15,cd,2.0],[8.45,ak,2.4],[9.25,ak,2.4],[9.6,pl,1.5],[10.1,pl,1.5],[10.55,th,2.1],[12.0,th,2.1],[12.4,rf,1.7],[13.15,rf,1.7],[13.45,ak,2.4],[14.15,ak,2.4],[14.45,pl,1.5],[14.9,pl,1.5],[15.35,op,2.1],[16.3,op,2.1],[16.7,pv,1.8],[17.05,pv,1.8],[18,()=>[640,360],1]]};
+function renderV8(T){document.body.style.transform='none';document.body.style.zoom=1;reset();const t=remap2(T);renderFull(t);labels(t);
+ $('#grp').style.opacity=EO(seg(T,0,.45));
+ const ai=T<8.2?0:T<13.2?1:2,A=ASK2[ai],r=typeAsk(T,A),sd=A[2];
+ agent(3,T,[...pt('#askb',.5,.5,95,80)],[['m',sd-.7,sd-.1,()=>pt('#askb',.45,.55)],['c',sd],['m',sd+.3,sd+1.2,()=>pt('#askb',.5,.5,260,200)]],EO(seg(T,sd-.75,sd-.45))*(1-seg(T,sd+.6,sd+1.1)));
+ const bx=pt('#askb');let cf=r.c;if(T>A[1]){const w=E(seg(T,A[1]+.05,A[2]-.05));cf=[cf[0]+(bx[0]-cf[0])*w,cf[1]+(bx[1]-cf[1])*w]}if(T>A[2])cf=bx;cf=[cf[0]-(T<A[1]?200:60)/5,cf[1]];
+ const K=CAM();let i=0;while(i<K.length-2&&T>K[i+1][0])i++;const k0=K[i],k1=K[i+1],u=E(seg(T,k0[0],k1[0]));
+ const f=k=>k[1]=='c'?cf:k[1]();const F0=f(k0),F1=f(k1),Z=Math.pow(k0[2],1-u)*Math.pow(k1[2],u);
+ const cx=F0[0]+(F1[0]-F0[0])*u,cy=F0[1]+(F1[1]-F0[1])*u;
+ if(Z>1.001){document.body.style.zoom=Z;document.body.style.transform=`translate(${640/Z-cx}px,${360/Z-cy}px)`}
+ return Math.min(1,(Z-1)/3)}
+const _r3=window.render;window.render=(t,m)=>{if(m=='v8')return renderV8(t);return _r3(t,m)};
+</script></body></html>
